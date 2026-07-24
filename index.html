@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حديقة الشهداء | مطعم، كافيه وملاهي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #C8102E; /* أحمر دموي فاخر */
+            --black: #0B0B0B; /* أسود فحمي */
+            --white: #FFFFFF;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+        }
+        h1, h2, h3, .font-amiri {
+            font-family: 'Amiri', serif; /* خط عربي رسمي وفخم */
+        }
+        
+        /* Custom Utilities */
+        .bg-main-red { background-color: var(--red); }
+        .text-main-red { color: var(--red); }
+        .bg-dark-black { background-color: var(--black); }
+        
+        /* Logo Wrapper - Surrounding with Black */
+        .logo-frame {
+            background-color: var(--black);
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Hover Effects for Cards */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid #222;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--red);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* Button Hover Effect */
+        .btn-primary-custom {
+            background-color: var(--red);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline-custom {
+            border: 2px solid var(--black);
+            color: var(--black);
+            transition: all 0.3s ease;
+        }
+        .btn-outline-custom:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        /* Map container precise formatting */
+        .map-frame {
+            border: 2px solid var(--black);
+            box-shadow: 15px 15px 0px var(--red);
+            transition: all 0.3s ease;
+        }
+        .map-frame:hover {
+            box-shadow: 5px 5px 0px var(--red);
+            transform: translate(10px, 10px);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden bg-white">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <!-- Logo (Framed in Black) -->
+            <a href="#home" class="flex items-center gap-3">
+                <div class="logo-frame" style="width: 52px; height: 52px;">
+                    <img src="https://z-cdn-media.chatglm.cn/files/def3634d-d629-441d-aa46-1c051cb7f0ed.png?auth_key=1884921427-89a700674316461ebc52da1e486b30c6-0-b989bb53a396c0e7b62adf6ca8614699" alt="Logo" class="h-10 w-10 object-contain">
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-amiri font-bold text-xl text-black">حديقة الشهداء</span>
+                    <span class="text-[10px] text-gray-500 tracking-widest">COFFEE & EL DANTE</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#home" class="text-black font-bold hover:text-main-red transition">الرئيسية</a>
+                <a href="#services" class="text-gray-600 hover:text-black transition">خدماتنا</a>
+                <a href="#location" class="text-gray-600 hover:text-black transition">الموقع</a>
+                <a href="#contact" class="text-gray-600 hover:text-black transition">تواصل معنا</a>
+            </div>
+
+            <a href="https://menu-shohada-olvu.vercel.app/" target="_blank" class="btn-primary-custom text-white px-6 py-2.5 rounded-md font-bold text-sm flex items-center gap-2">
+                اطلب الآن <i class="fas fa-arrow-left text-xs"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="bg-white pt-40 pb-24 px-6 relative overflow-hidden">
+        <!-- Abstract Red Line -->
+        <div class="absolute top-40 left-0 w-1.5 h-96 bg-main-red hidden lg:block"></div>
+        
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-16 relative z-10">
+            <!-- Text Content -->
+            <div class="text-center md:text-right md:w-1/2">
+                <span class="text-main-red font-bold uppercase tracking-widest text-sm mb-4 block">وجهتك المثالية للترفيه والطعام</span>
+                <h1 class="text-5xl md:text-6xl font-amiri font-bold mb-6 text-black leading-tight">
+                    تجربة استثنائية <br> تجمع الفخامة والمتعة
+                </h1>
+                <p class="text-lg text-gray-500 max-w-xl mx-auto md:mx-0 mb-10 leading-loose">
+                    نرحب بكم في "حديقة الشهداء"، حيث نقدم لكم أشهى المأكولات والمشروبات في أجواء راقية، إلى جانب قسم مخصص لألعاب الأطفال ليكتمل فرح العائلة.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="https://menu-shohada-olvu.vercel.app/" target="_blank" class="btn-primary-custom text-white px-10 py-4 rounded-md font-bold flex items-center gap-3">
+                        <i class="fas fa-concierge-bell"></i> تصفح القائمة واطلب الآن
+                    </a>
+                    <a href="https://wa.me/20100672685" target="_blank" class="btn-outline-custom px-10 py-4 rounded-md font-bold flex items-center gap-3">
+                        <i class="fab fa-whatsapp text-green-600"></i> استفسر عبر واتساب
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Visual Element -->
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <!-- Large Black Frame for Logo -->
+                    <div class="bg-black p-8 rounded-3xl shadow-2xl flex flex-col items-center justify-center" style="width: 320px; height: 320px;">
+                        <img src="https://z-cdn-media.chatglm.cn/files/def3634d-d629-441d-aa46-1c051cb7f0ed.png?auth_key=1884921427-89a700674316461ebc52da1e486b30c6-0-b989bb53a396c0e7b62adf6ca8614699" alt="حديقة الشهداء" class="h-56 w-56 object-contain">
+                        <p class="text-white text-xl font-bold tracking-widest font-amiri mt-4">Coffee & el dante</p>
+                    </div>
+                    <!-- Floating Red Accent -->
+                    <div class="absolute -bottom-5 -left-5 bg-main-red text-white p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                        <i class="fas fa-utensils text-2xl"></i>
+                        <div class="text-right">
+                            <p class="font-bold text-sm">مطعم وكافيه</p>
+                            <p class="text-[10px] opacity-80">وملاهي للأطفال</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-dark-black text-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-20">
+                <span class="text-main-red font-bold uppercase tracking-widest text-sm">أقسامنا المميزة</span>
+                <h2 class="text-4xl font-amiri font-bold mt-2">ماذا نقدم لكم؟</h2>
+                <div class="w-20 h-1 bg-main-red mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Card 1: Restaurant & Cafe -->
+                <div class="service-card bg-dark-black border border-gray-800 p-12 rounded-xl text-center flex flex-col items-center">
+                    <div class="w-20 h-20 mb-8 flex items-center justify-center bg-main-red rounded-full text-white">
+                        <i class="fas fa-utensils text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-amiri font-bold mb-6">المطعم والكافيه</h3>
+                    <p class="text-gray-400 leading-loose font-light text-lg">نقدم لكم تشكيلة متنوعة من الأطباق الرئيسية والوجبات السريعة، إلى جانب المشروبات الساخنة والباردة التي تُعد بعناية فائقة لتلبية كافة الأذواق.</p>
+                </div>
+                
+                <!-- Card 2: Kids Amusement -->
+                <div class="service-card bg-dark-black border border-gray-800 p-12 rounded-xl text-center flex flex-col items-center">
+                    <div class="w-20 h-20 mb-8 flex items-center justify-center bg-main-red rounded-full text-white">
+                        <i class="fas fa-child text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-amiri font-bold mb-6">ملاهي الأطفال</h3>
+                    <p class="text-gray-400 leading-loose font-light text-lg">مساحة آمنة ومجهزة خصيصاً ليستمتع أطفالكم بألعابهم المتنوعة، مما يضمن قضاء وقت ممتع لكافة أفراد العائلة في بيئة متكاملة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-24 px-6 bg-gray-50">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <!-- Text -->
+            <div class="order-2 md:order-1">
+                <span class="text-main-red font-bold uppercase tracking-widest text-sm">موقعنا الجغرافي</span>
+                <h2 class="text-4xl font-amiri font-bold mt-2 mb-6 text-black">أين تجدنا؟</h2>
+                <p class="text-gray-600 text-lg mb-8 leading-loose font-light">
+                    نستقبلكم في موقعنا الاستراتيجي الذي يسهل الوصول إليه، لتستمتعوا بأوقاتكم دون عناء البحث.
+                </p>
+                <div class="flex items-start gap-4 mb-8 bg-white p-5 rounded-lg shadow-sm border-r-4 border-main-red">
+                    <div class="w-12 h-12 bg-black text-white flex items-center justify-center rounded-full flex-shrink-0">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-black">العنوان:</h4>
+                        <p class="text-gray-500 font-light">فرشوط - أمام مركز الشرطة</p>
+                    </div>
+                </div>
+                <a href="https://maps.app.goo.gl/ui7QYrC31dxvogqV8" target="_blank" class="btn-primary-custom text-white px-8 py-3 rounded-md font-bold inline-flex items-center gap-3">
+                    <i class="fas fa-directions"></i> افتح على خرائط جوجل
+                </a>
+            </div>
+
+            <!-- Map (Framed Creatively) -->
+            <div class="order-1 md:order-2">
+                <div class="map-frame rounded-xl overflow-hidden">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=فرشوط%20مركز%20الشرطة&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; display:block;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-dark-black text-white pt-20 pb-8 px-6">
+        <div class="container mx-auto text-center">
+            <!-- Logo in Black Frame -->
+            <div class="logo-frame mb-6" style="width: 90px; height: 90px;">
+                <img src="https://z-cdn-media.chatglm.cn/files/def3634d-d629-441d-aa46-1c051cb7f0ed.png?auth_key=1884921427-89a700674316461ebc52da1e486b30c6-0-b989bb53a396c0e7b62adf6ca8614699" alt="Logo" class="h-16 w-16 object-contain">
+            </div>
+            <h3 class="text-3xl font-amiri font-bold mb-2">حديقة الشهداء</h3>
+            <p class="text-gray-500 mb-10 font-light">فرشوط - أمام مركز الشرطة</p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12 text-lg">
+                <a href="mailto:maxmax666@gmail.com" class="flex items-center gap-3 hover:text-main-red transition">
+                    <i class="fas fa-envelope text-main-red"></i> maxmax666@gmail.com
+                </a>
+                <span class="hidden md:block text-gray-600">|</span>
+                <a href="https://wa.me/20100672685" class="flex items-center gap-3 hover:text-main-red transition">
+                    <i class="fab fa-whatsapp text-green-500"></i> 0100672685
+                </a>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="https://www.facebook.com/share/18xMfuXafy/" target="_blank" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:bg-main-red hover:border-main-red transition">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="http://tiktok.com/@user2577240540186" target="_blank" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:bg-main-red hover:border-main-red transition">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://wa.me/20100672685" target="_blank" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:bg-main-red hover:border-main-red transition">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 text-gray-500 text-sm">
+                <p>&copy; 2024 حديقة الشهداء. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+                      </html>
